@@ -156,7 +156,9 @@ export const getPatientInfo = async (req, res) => {
       { $project: {
           title: "$activityInfo.title",
           status: 1,
-          recordings: 1,
+          recordingsCount: {$size: "$recordings"},
+          createdAt: 1,
+          submittedAt: 1,
         }
       }
     ]);
@@ -648,5 +650,13 @@ export const getActivities = async (req, res) => {
     })
   } catch (e) {
     console.log(e);
+  }
+}
+
+export const getAssignmentData = async(req,res) => {
+  try {
+
+  } catch (e)  {
+    console.error(e);
   }
 }

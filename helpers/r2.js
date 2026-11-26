@@ -1,8 +1,8 @@
 import { s3 } from "../config/r2";
 import {
-    PutObjectCommand,
-    GetObjectCommand,
-    ListObjectsV2Command,
+  PutObjectCommand,
+  GetObjectCommand,
+  ListObjectsV2Command,
   S3,
 } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
@@ -41,7 +41,7 @@ export const getPutSignedUrl = async (creatorId, type, format) => {
     throw new Error(`Unsupported file format: ${type}/${extension}`);
   }
 
-  const key = `users/${creatorId}/${type}/${crypto.randomUUID()}.${extension}`;
+  const key = `users/${type}/${creatorId}/${crypto.randomUUID()}.${extension}`;
 
   const putUrl = await getSignedUrl(
     s3,
