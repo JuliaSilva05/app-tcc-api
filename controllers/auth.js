@@ -68,7 +68,7 @@ export const login = async (req, res) => {
     console.log(user)
     if (!user) {
       return res.json({
-        error: "Usuário não encotrado",
+        error: "Usuário não encontrado",
       });
     }
     

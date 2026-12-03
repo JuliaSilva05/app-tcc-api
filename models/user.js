@@ -26,7 +26,7 @@ const userSchema = new Schema(
       enum:  ["therapist", "patient"],
       required: true,
     },
-    imageUrl: {
+    imageKey: {
 
     },
   },

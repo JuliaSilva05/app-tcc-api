@@ -19,7 +19,8 @@ router.post("/login", login);
 
 const { 
     getPatients, searchNewPatient, invitePatient, getPatientInfo, editPatientDisplayName, createCategory, 
-    getCategories, createQuestion, getQuestions, createActivityAndAssignment, getActivities
+    getCategories, createQuestion, getQuestions, createActivityAndAssignment, getActivities, 
+    getQuestionPreview,
 } = require("../controllers/therapist");
 
 router.post("/get-patients", getPatients);
@@ -33,13 +34,21 @@ router.post("/create-question", createQuestion);
 router.get("/get-questions/:therapistId", getQuestions);
 router.post("/create-activity-and-assignments", createActivityAndAssignment);
 router.get("/get-activities/:therapistId", getActivities)
+router.get("/get-question-preview/:questionId", getQuestionPreview);
 
 
 
-const { getPendingTherapistsNumber, getTherapists, editCareLink } = require("../controllers/patient");
+const { 
+    getPendingTherapistsNumber, getTherapists, editCareLink, getAssignments, getActivityQuestionsData,
+    doAssignment,
+} = require("../controllers/patient");
 
 router.get("/get-pending-therapists/:patientId", getPendingTherapistsNumber);
 router.get("/get-therapists/:patientId", getTherapists);
 router.patch("/edit-care-link", editCareLink);
+router.get("/get-assignments/:patientId", getAssignments);
+router.get("/get-activity-questions-data/:activityId/:current", getActivityQuestionsData);
+router.patch("/do-assignment", doAssignment);
+
 
 export default router;
