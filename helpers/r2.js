@@ -23,6 +23,8 @@ export const getGetSignedUrl = async (key) => {
 export const getPutSignedUrl = async (creatorId, type, format) => {
   const extension = format.toLowerCase().replace(/^\./, "");
 
+  console.log(extension)
+
   const mimeTypes = {
     jpg: "image/jpeg",
     jpeg: "image/jpeg",

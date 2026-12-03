@@ -108,15 +108,36 @@ export const getAssignments = async (req, res) => {
           preserveNullAndEmptyArrays: true,
         }
       },
-
       {
         $lookup: {
           from: "carelinks",
-          localField: "patient",
-          foreignField: "patient",
+          let: {
+            patientId: "$patient",
+            therapistId: "$activityInfo.therapist"
+          },
+          pipeline: [
+            {
+              $match: {
+                $expr: {
+                  $and: [
+                    { $eq: ["$patient", "$$patientId"] },
+                    { $eq: ["$therapist", "$$therapistId"] }
+                  ]
+                }
+              }
+            }
+          ],
           as: "carelinksInfo"
-        },
+        }
       },
+      // {
+      //   $lookup: {
+      //     from: "carelinks",
+      //     localField: "patient",
+      //     foreignField: "patient",
+      //     as: "carelinksInfo"
+      //   },
+      // },
       {
         $unwind: {
           path: "$carelinksInfo",
@@ -127,13 +148,15 @@ export const getAssignments = async (req, res) => {
         $project: {
           status: 1,
           activity: 1,
-          questionsCount: { $size: "$activityInfo.questions" },
+          questionsCount: { $size: { $ifNull: ["$activityInfo.questions", []] } },
           title: "$activityInfo.title",
           therapistDisplayName: "$carelinksInfo.therapistDisplayName",
           createdAt: 1,
         }
       }
     ])
+
+    console.log(assignmentsList)
 
     return res.json({
       assignments: assignmentsList,

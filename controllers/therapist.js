@@ -252,7 +252,7 @@ export const createQuestion = async(req, res) => {
 
     let descriptionAudioUpload;
     if (descriptionAudio) {
-      descriptionAudioUpload = await getPutSignedUrl(therapist, "audio", descriptionAudio.mimeType);
+      descriptionAudioUpload = await getPutSignedUrl(therapist, "audio", (descriptionAudio.url).split(".").pop());
     }
 
     const formattedTips = [];
